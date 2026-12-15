@@ -1,0 +1,26 @@
+/* 
+  Localizable.strings (ja)
+  KataruNote（語るノート）
+*/
+
+"app.name" = "語るノート";
+"app.subtitle" = "ファインマン概念解体＆口述トレーニング工房";
+"tab.library" = "書斎";
+"tab.studio" = "執筆工房";
+"tab.graph" = "図解盤";
+"tab.review" = "復習分析";
+"tab.settings" = "設定";
+"action.blank_sheet_recall" = "白紙講義";
+"action.save" = "保存";
+"action.cancel" = "キャンセル";
+"action.undo" = "元に戻す";
+"action.redo" = "やり直す";
+"stage.s1" = "S1 原典抜粋";
+"stage.s2" = "S2 素描執筆";
+"stage.s3" = "S3 三眼診断";
+"stage.s4" = "S4 対話補完";
+"stage.s5" = "S5 口述定着";
+"mastery.l0" = "L0 未着手";
+"mastery.l1" = "L1 用語暗記";
+"mastery.l2" = "L2 因果閉環";
+"mastery.l3" = "L3 自由自在";

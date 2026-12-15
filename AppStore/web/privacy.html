@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プライバシーポリシー — 語るノート（KataruNote）</title>
+  <meta name="description" content="語るノート（KataruNote）の公式プライバシーポリシー。データ収集なし（Data Not Collected）・完全オフライン・SwiftData端末内完結・オンデバイス音声認識優先。">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --elevated: #fcfbf8;
+      --sunken: #ede9e0;
+      --border: #dfd9cd;
+      --ink: #1c1b19;
+      --ink-muted: #605b52;
+      --vermilion: #c93b2b;
+      --vermilion-soft: rgba(201, 59, 43, 0.11);
+      --indigo: #244d7a;
+      --evergreen: #2f6f4e;
+      --shadow: 0 8px 28px rgba(28, 27, 25, 0.06);
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121210;
+        --surface: #1b1a17;
+        --elevated: #25231f;
+        --sunken: #2b2823;
+        --border: #36322b;
+        --ink: #f2eee6;
+        --ink-muted: #b0a89b;
+        --vermilion: #eb5a48;
+        --vermilion-soft: rgba(235, 90, 72, 0.18);
+        --indigo: #7ab8ff;
+        --evergreen: #6ad49b;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(143, 136, 125, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 68px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    nav a.active {
+      background: var(--vermilion-soft);
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+    header.page-head {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      font-family: var(--serif);
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3.5vw, 31px);
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.highlight {
+      border-left: 4px solid var(--evergreen);
+    }
+    h2 {
+      font-family: var(--serif);
+      margin: 0 0 10px;
+      font-size: 18.5px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 10px; font-size: 14.5px; }
+    p:last-child { margin-bottom: 0; }
+    ol, ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--sunken);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    a { color: var(--vermilion); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <img src="assets/appicon.png" alt="語るノート アイコン" width="34" height="34">
+        <span>語るノート（KataruNote）</span>
+      </a>
+      <nav aria-label="主要ナビゲーション">
+        <a href="./">製品概要</a>
+        <a href="./privacy.html" class="active">プライバシーポリシー</a>
+        <a href="./support.html">サポート・使い方</a>
+      </nav>
+    </header>
+
+    <header class="page-head">
+      <h1>語るノート（KataruNote）プライバシーポリシー</h1>
+      <p class="meta">
+        <strong>最終改定日：</strong>2026年12月14日 &nbsp;|&nbsp;
+        <strong>対象アプリ：</strong><code>jp.katarunote.app</code> および <code>jp.katarunote.app.widgets</code>
+      </p>
+    </header>
+
+    <section class="card highlight">
+      <h2>あなたの思考と学習記録は、すべて端末の中だけにとどまります。</h2>
+      <p>
+        「語るノート（KataruNote）」は、アカウント登録・外部クラウド送信・広告トラッキングを一切行わない、端末内完結型の買い切りオフライン学習アプリです。アプリ内のプライバシー定義（<code>PrivacyInfo.xcprivacy</code>）および App Store プライバシー表示においても、個人データの収集および追跡は<strong>「なし（Data Not Collected）」</strong>として設計されています。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>第1条　基本方針（データ収集なし・トラッキングなし）</h2>
+      <ol>
+        <li>本アプリは、氏名・メールアドレス・電話番号・位置情報・広告識別子（IDFA）その他の個人データを一切収集しません。</li>
+        <li>アプリ横断トラッキング（App Tracking Transparency 対象行為）および第三者製の行動分析 SDK・クラッシュ解析 SDK・広告配信 SDK は一切組み込んでいません。</li>
+        <li>アカウント登録やログインは不要であり、機内モードなどの完全オフライン環境でもすべての学習機能をご利用いただけます。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>第2条　端末内保存（SwiftData によるローカル保管）</h2>
+      <ol>
+        <li>お客様が作成した概念カード、原典抜粋、取り込んだ PDF、マークダウン解説、2D 概念図解盤のノード配置・Apple Pencil（PencilKit）手書きメモ、60秒口述記録、FSRS-5 復習履歴、およびテーマ・組版設定は、すべてお使いの端末内のローカルデータベース（SwiftData）にのみ保存されます。</li>
+        <li>端末内の動作設定（<code>UserDefaults</code> / 宣言理由 <code>CA92.1</code>・<code>1C8F.1</code>）や内蔵教材 PDF キャッシュのサイズ確認用ファイル情報（<code>FileTimestamp</code> / 宣言理由 <code>C617.1</code>）は、端末内での設定維持・キャッシュ整合性確認・ローカルバックアップ書き出しの目的のみに使用され、外部へ送信されることはありません。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>第3条　マイクと音声認識の利用（60秒口述セッション時のみ）</h2>
+      <ol>
+        <li>「白紙講義（60秒口述スタジオ）」を開始し、お客様ご自身で OS の権限ダイアログを許可した場合に限り、端末のマイク（<code>NSMicrophoneUsageDescription</code>）および音声認識機能（<code>NSSpeechRecognitionUsageDescription</code>）を使用します。</li>
+        <li>日本語の文字起こしおよび話速（モーラ）・詰まり箇所解析では、Apple の<strong>端末内（オンデバイス）音声認識処理（<code>requiresOnDeviceRecognition</code>）を優先利用</strong>します。語るノート独自の外部サーバーへ音声データや文字起こしテキストを送信・保管することは一切ありません。</li>
+        <li>マイクや音声認識を許可しない場合、または非対応環境・静音環境でも、手入力による 60 秒口述練習モードへ自動的に切り替わり学習を継続できます。</li>
+        <li>マイクおよび音声認識の許可は、iOS / iPadOS の「設定」＞「プライバシーとセキュリティ」からいつでも変更・取り消しできます。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>第4条　ウィジェットと App Group 共有領域</h2>
+      <ol>
+        <li>ホーム画面ウィジェット（Small / Medium / Large）および Siri / ショートカット（AppIntents）で今日の学習状況を表示・案内するため、端末内の App Group 共有領域（<code>group.jp.katarunote.shared</code>）には最小限の要約スナップショットのみを保存します。</li>
+        <li>共有される情報は「本日の復習待ち件数」「L3 達人到達数」「概念総数」「連続学習日数」「本日の注目概念タイトル・問いかけ・習得レベル」などの要約値に限られ、ノートの全文や学習ログ全体が共有領域へ書き出されることはありません。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>第5条　バックアップとデータの削除権</h2>
+      <ol>
+        <li>設定画面の「完全バックアップと復元（JSON）」から書き出した FNV-64 改ざん検知チェックサム付き JSON ファイルや、Markdown / HTML / PDF / Anki TSV エクスポートファイルは、標準の共有シートまたは「ファイル」アプリを通じてお客様ご自身の管理責任のもとで保管してください。</li>
+        <li>端末内のすべての学習記録と設定を完全に消去したい場合は、本アプリを端末から削除するか、設定画面内の「初期学習データへリセット」を実行して個人の書き込み内容を消去できます。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>第6条　独立学習支援ツールとしての位置づけ</h2>
+      <p>
+        本アプリは独立した自己学習支援ソフトウェアであり、IPA（情報処理推進機構）・法務省・厚生労働省・日本商工会議所などの公式試験実施機関とは一切関係ありません。各専門分野の最新法令・試験要項・医療ガイドラインは必ず公式一次資料をご確認ください。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>第7条　お問い合わせ窓口</h2>
+      <p>
+        本プライバシーポリシーやデータの取り扱いに関するご質問・ご要望は、下記のサポート窓口までご連絡ください。アプリ内の「設定」＞「サポート・使い方ガイド」からは、端末の個人名やノート本文を一切含まない非 PII の診断メタ情報（バージョン・OS・機種識別子・分野/概念件数のみ）をコピーできます。
+      </p>
+      <p><strong>サポート連絡先メールアドレス：</strong><a href="mailto:support@katarunote.jp">support@katarunote.jp</a></p>
+    </section>
+
+    <section class="card">
+      <h2>English Summary for App Review &amp; International Users</h2>
+      <ul>
+        <li><strong>App:</strong> KataruNote (<code>語るノート</code>, Bundle ID: <code>jp.katarunote.app</code> &amp; <code>jp.katarunote.app.widgets</code>)</li>
+        <li><strong>Privacy Posture:</strong> <strong>100% Offline &middot; Data Not Collected</strong> (<code>NSPrivacyCollectedDataTypes = []</code>, <code>NSPrivacyTracking = false</code>). Zero user accounts, zero cloud backend, zero third-party analytics or ad SDKs.</li>
+        <li><strong>Local Storage:</strong> All study decks, notes, 2D concept graphs, PencilKit ink, FSRS-5 review logs, and typography settings remain strictly on-device in SwiftData.</li>
+        <li><strong>App Group (<code>group.jp.katarunote.shared</code>):</strong> Stores only lightweight daily summary counters and the featured concept prompt title for Home Screen widgets and AppIntents.</li>
+        <li><strong>Microphone &amp; Speech Recognition:</strong> Requested on-demand only when starting a 60-second Oral Teach-Back session. On-device recognition (<code>requiresOnDeviceRecognition = true</code>) is prioritized whenever supported; if denied or unavailable, the app automatically switches to silent pacing/text practice.</li>
+        <li><strong>Required Reason APIs (<code>PrivacyInfo.xcprivacy</code>):</strong> <code>NSPrivacyAccessedAPICategoryUserDefaults</code> (<code>CA92.1</code>, <code>1C8F.1</code>) and <code>NSPrivacyAccessedAPICategoryFileTimestamp</code> (<code>C617.1</code>).</li>
+        <li><strong>Support Contact:</strong> <a href="mailto:support@katarunote.jp">support@katarunote.jp</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 KataruNote（語るノート） &middot; <a href="./">製品概要</a> &middot; <a href="./support.html">サポート・使い方</a>
+    </footer>
+  </div>
+</body>
+</html>

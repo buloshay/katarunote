@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KataruNote（語るノート）— App Store 上架就绪 &amp; Gauntlet 终审台账</title>
+  <style>
+    :root {
+      --bg: #f6f4ee; --surface: #ffffff; --sunken: #ece7dd; --border: #ddd6c9;
+      --ink: #1c1b19; --muted: #5c574e; --vermilion: #c83a2a; --indigo: #224c7a; --green: #2c6e4d; --amber: #995b0a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11110f; --surface: #1a1916; --sunken: #282520; --border: #35312a;
+        --ink: #f2eee6; --muted: #b4ac9f; --vermilion: #ec5e4c; --indigo: #629fe0; --green: #52b07e; --amber: #e5a040;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    header { padding: 28px 32px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0.02em; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sunken); border: 1px solid var(--border); }
+    .badge.ok { color: var(--green); border-color: var(--green); }
+    .badge.run { color: var(--indigo); border-color: var(--indigo); }
+    .badge.fix { color: var(--amber); border-color: var(--amber); }
+    .badge.red { color: var(--vermilion); border-color: var(--vermilion); }
+    main { max-width: 1320px; margin: 0 auto; padding: 24px 32px 64px; display: grid; gap: 24px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .kpi-val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .shot { background: var(--sunken); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .shot img { width: 100%; display: block; height: auto; }
+    .shot .cap { padding: 8px 12px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>語るノート（KataruNote）Gauntlet Loop &amp; App Store 上架总览</h1>
+      <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">对标基准：MarginNote 5 × Bear ｜ 買い切り ¥1,500 ｜ 双端 iPhone 6.9" &amp; iPad 13" ｜ 100% 原生日语 ｜ Swift 6 Complete</div>
+    </div>
+    <div>
+      <span class="badge ok">Ready for App Store Connect (7/7 PASS)</span>
+    </div>
+  </header>
+  <main>
+    <section class="kpis">
+      <div class="card"><div>应用＋测试 Swift 规模</div><div class="kpi-val" id="loc">99,061 LOC（总 104,306）</div></div>
+      <div class="card"><div>Release 归档编译</div><div class="kpi-val" id="build" style="color:var(--green)">ARCHIVE 0 错 / 0 警告</div></div>
+      <div class="card"><div>定稿后全量实测</div><div class="kpi-val" id="tests" style="color:var(--green)">87/87 ・ 12/12 ・ iPad 2/2</div></div>
+      <div class="card"><div>Gauntlet 严苛终审</div><div class="kpi-val" id="blind" style="color:var(--green)">7/7 胜出 ・ 16/16 截图 PASS</div></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Round 8 商店级双端成品实机截屏抽样（Native `ja_JP` 6.9" &amp; 13"）</h2>
+      <div class="gallery">
+        <div class="shot"><img src="AppStore/Screenshots/iPhone_6.9/08_onboarding_light.png" alt="iPhone Onboarding Light" /><div class="cap">Onboarding R8 (iPhone Light) — 9.2/10 PASS：居中进度条与完整单屏 3 步</div></div>
+        <div class="shot"><img src=".gauntlet/captures/round_8/iphone_onboarding_dark.png" alt="iPhone Onboarding Dark" /><div class="cap">Onboarding R8 (iPhone Dark) — 墨黒高对比与 HiraginoSans 统一数字间距</div></div>
+        <div class="shot"><img src="AppStore/Screenshots/iPhone_6.9/06_studio_light.png" alt="iPhone Studio Light" /><div class="cap">Studio (iPhone Light) — 8.0 vs 7.5 胜出：所见即所得排版与「推敲差分」</div></div>
+        <div class="shot"><img src="AppStore/Screenshots/iPhone_6.9/05_review_light.png" alt="iPhone Review Light" /><div class="cap">Review Arena (iPhone Light) — 96/100 胜出：完整双卡队列无裁切</div></div>
+        <div class="shot"><img src="AppStore/Screenshots/iPad_13/06_review_light.png" alt="iPad Review Light" /><div class="cap">Review Arena (iPad 13" Landscape) — 全节点入框与关系网格自适应换行</div></div>
+        <div class="shot"><img src="AppStore/Screenshots/iPad_13/07_settings_themes_light.png" alt="iPad Settings Light" /><div class="cap">Settings (iPad Light) — AAA 对比度四主题画廊与零英文泄漏预览</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Gauntlet Round 6 → Round 8 严苛收敛轨迹（7 / 7 单元＋App Store 截图终审）</h2>
+      <table>
+        <thead><tr><th>评测单元</th><th>对标基准</th><th>Round 6</th><th>Round 7</th><th>Round 8 (终版)</th><th>关键收敛修复</th></tr></thead>
+        <tbody>
+          <tr><td><code>unit_appicon</code></td><td>Apple HIG</td><td><span class="badge ok">V4 PASS</span></td><td>—</td><td><span class="badge ok">PASS</span></td><td>1024×1024 全铺负空间钢笔尖与三角三节点镂空（Light/Dark/Tinted 零 Alpha）</td></tr>
+          <tr><td><code>unit_library</code></td><td>Bear</td><td><span class="badge ok">WIN</span> <strong>7.2 vs 5.9</strong></td><td>（已冻结）</td><td><span class="badge ok">WIN</span></td><td>顶部筛选条右缘柔光渐变防半字裁切、iPad 侧栏 <code># キャッシュフロー</code> 完整显示</td></tr>
+          <tr><td><code>unit_studio</code></td><td>Bear</td><td><span class="badge ok">WIN</span> 7.8 vs 6.3</td><td><span class="badge ok">WIN</span> <strong>8.0 vs 7.5</strong></td><td><span class="badge ok">WIN</span></td><td><code>推敲差分</code> 替换 <code>Diff</code>、不换行空格消除 Callout 行内代码断行灰块</td></tr>
+          <tr><td><code>unit_graph</code></td><td>MarginNote 5</td><td><span class="badge ok">WIN</span> <strong>8.2 vs 3.8</strong></td><td>（已冻结）</td><td><span class="badge ok">WIN</span></td><td>4 簇零交叉因果拓扑、PencilKit 墨跡层、盲点热力开关与结构俯瞰小窗</td></tr>
+          <tr><td><code>unit_workbench</code></td><td>MarginNote × Bear</td><td><span class="badge ok">WIN</span> <strong>7.6 vs 4.2</strong></td><td>（已冻结）</td><td><span class="badge ok">WIN</span></td><td>三栏联动内联工具条、双色和纸墨黑并排精校与硬件键盘快捷键</td></tr>
+          <tr><td><code>unit_review_oral</code></td><td>MarginNote 5</td><td><span class="badge ok">WIN</span> 84 vs 42</td><td><span class="badge ok">WIN</span> <strong>96 vs 40</strong></td><td><span class="badge ok">WIN</span></td><td>图谱真全屏居中算法、关系网格防 <code>● 対</code> 硬裁切、174pt 队列卡两行标题完整显示</td></tr>
+          <tr><td><code>unit_onboarding</code></td><td>Bear / Things 3 / 物書堂</td><td><span class="badge red">FAIL</span> 5.5 / 10</td><td><span class="badge fix">FAIL</span> 7.8 / 10</td><td><span class="badge ok">PASS 9.2 / 10</span></td><td>去冗余巢卡与浊色光晕、<code>ZStack</code> 绝对居中进度条、iPad 三栏等高与 <code>HiraginoSans</code> 间距</td></tr>
+          <tr><td><strong>App Store 16 张截图</strong></td><td>App Review &amp; HIG</td><td><span class="badge red">FAIL</span> (3 blockers)</td><td><span class="badge ok">16/16 PASS</span></td><td><span class="badge ok">16/16 已同步刷新</span></td><td>清除 <code>RubyJapaneseTextView</code>、消除「知の探究者 の」多余空格与全部截断裁切</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">定稿后最终 Release 门禁实测清单</h2>
+      <table>
+        <thead><tr><th>检查项</th><th>结果</th><th>实测明细</th></tr></thead>
+        <tbody>
+          <tr><td>Swift 代码规模（<code>Sources</code> / <code>WidgetExtension</code> / <code>Tests</code>）</td><td><span class="badge ok">99,061 LOC</span></td><td>App+Widget 143 文件 99,061 LOC（含测试共 152 文件 104,306 LOC），远超 80,000 行要求</td></tr>
+          <tr><td><code>audit_release.py</code> 静态审计</td><td><span class="badge ok">ALL CHECKS PASSED</span></td><td>0 失败；630/630 公开类型含中文规范注释；0 原始系统控件；0 PC 用语；0 术语泄漏</td></tr>
+          <tr><td>Release 归档与隐私清单校验</td><td><span class="badge ok">ARCHIVE SUCCEEDED</span></td><td>0 Errors / 0 Warnings；Swift 6 严格并发 <code>complete</code>；双目标 <code>PrivacyInfo.xcprivacy</code> <code>OK</code>；免加密已声明</td></tr>
+          <tr><td>全量自动化测试矩阵（最终改码后）</td><td><span class="badge ok">101 / 101 PASS</span></td><td><code>KataruNoteTests</code> <strong>87/87</strong> ・ iPhone <code>KataruNoteUITests</code> <strong>12/12</strong> ・ iPad <code>KataruNoteUITests</code> <strong>2/2</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

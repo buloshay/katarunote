@@ -1,0 +1,8 @@
+/* Fallback localization matching Japanese-first product */
+"app.name" = "語るノート";
+"app.subtitle" = "ファインマン概念解体＆口述トレーニング工房";
+"tab.library" = "書斎";
+"tab.studio" = "執筆工房";
+"tab.graph" = "図解盤";
+"tab.review" = "復習分析";
+"tab.settings" = "設定";

@@ -1,0 +1,163 @@
+name: KataruNote
+options:
+  bundleIdPrefix: jp.katarunote
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+  developmentLanguage: ja
+  knownRegions:
+    - ja
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_REGION: "ja"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: "AccentColor"
+
+targets:
+  KataruNote:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/App
+      - path: Sources/Shared
+      - path: Sources/Core
+      - path: Sources/DesignSystem
+      - path: Sources/Domain
+      - path: Sources/Engines
+      - path: Sources/Data
+      - path: Sources/Features
+      - path: Resources/Assets.xcassets
+      - path: Resources/PrivacyInfo.xcprivacy
+      - path: Resources/Localizations/ja.lproj/Localizable.strings
+    dependencies:
+      - target: KataruNoteWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.katarunote.app
+        PRODUCT_NAME: KataruNote
+        INFOPLIST_FILE: Config/KataruNote-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/KataruNote.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    info:
+      path: Config/KataruNote-Info.plist
+      properties:
+        CFBundleDisplayName: "語るノート"
+        CFBundleDevelopmentRegion: "$(DEVELOPMENT_REGION)"
+        CFBundleLocalizations:
+          - ja
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: "public.app-category.education"
+        NSMicrophoneUsageDescription: "自分の言葉で概念を口述説明し、話す速度や詰まり箇所を解析するためにマイクを使用します。音声データは端末内での処理を優先し、外部サーバーへ送信・保存されることはありません。"
+        NSSpeechRecognitionUsageDescription: "口述したファインマン講義の日本語テキスト化と専門用語の検出に音声認識を使用します。可能な限り端末内（オンデバイス）での認識を優先し、音声やテキストが外部サーバーへ送信されることはありません。"
+        UILaunchScreen:
+          UIColorName: "LaunchBackground"
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: jp.katarunote.app
+            CFBundleURLSchemes:
+              - katarunote
+
+  KataruNoteWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: WidgetExtension
+      - path: Sources/Shared
+      - path: Resources/PrivacyInfo.xcprivacy
+      - path: Resources/Localizations/ja.lproj/Localizable.strings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.katarunote.app.widgets
+        PRODUCT_NAME: KataruNoteWidgets
+        INFOPLIST_FILE: Config/KataruNoteWidgets-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/KataruNoteWidgets.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+    info:
+      path: Config/KataruNoteWidgets-Info.plist
+      properties:
+        CFBundleDisplayName: "語るノート ウィジェット"
+        CFBundleDevelopmentRegion: "$(DEVELOPMENT_REGION)"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  KataruNoteTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/KataruNoteTests
+    dependencies:
+      - target: KataruNote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.katarunote.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KataruNote.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/KataruNote"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  KataruNoteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/KataruNoteUITests
+    dependencies:
+      - target: KataruNote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.katarunote.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        TEST_TARGET_NAME: KataruNote
+
+schemes:
+  KataruNote:
+    build:
+      targets:
+        KataruNote: all
+        KataruNoteWidgets: all
+        KataruNoteTests: [test]
+        KataruNoteUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KataruNoteTests
+        - KataruNoteUITests
+    profile:
+      config: Release
+    archive:
+      config: Release

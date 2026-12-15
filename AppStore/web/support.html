@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サポート・使い方ガイド — 語るノート（KataruNote）</title>
+  <meta name="description" content="語るノート（KataruNote）の公式サポートページ。各機能の使い方、60秒口述と音声認識の仕様、iPadキーボードショートカット、JSONバックアップ復元手順、お問い合わせ窓口。">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --elevated: #fcfbf8;
+      --sunken: #ede9e0;
+      --border: #dfd9cd;
+      --ink: #1c1b19;
+      --ink-muted: #605b52;
+      --vermilion: #c93b2b;
+      --vermilion-soft: rgba(201, 59, 43, 0.11);
+      --indigo: #244d7a;
+      --indigo-soft: rgba(36, 77, 122, 0.10);
+      --evergreen: #2f6f4e;
+      --shadow: 0 8px 28px rgba(28, 27, 25, 0.06);
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121210;
+        --surface: #1b1a17;
+        --elevated: #25231f;
+        --sunken: #2b2823;
+        --border: #36322b;
+        --ink: #f2eee6;
+        --ink-muted: #b0a89b;
+        --vermilion: #eb5a48;
+        --vermilion-soft: rgba(235, 90, 72, 0.18);
+        --indigo: #7ab8ff;
+        --indigo-soft: rgba(91, 151, 216, 0.16);
+        --evergreen: #6ad49b;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(143, 136, 125, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 68px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    nav a.active {
+      background: var(--vermilion-soft);
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+    header.page-head {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      font-family: var(--serif);
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3.5vw, 31px);
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      font-family: var(--serif);
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    h3 {
+      margin: 14px 0 6px;
+      font-size: 15.5px;
+      color: var(--indigo);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .tile strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      color: var(--vermilion);
+    }
+    .tile p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-of-type { padding-top: 2px; }
+    .faq-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .faq-q {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    code, kbd {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--sunken);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+    a { color: var(--vermilion); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <img src="assets/appicon.png" alt="語るノート アイコン" width="34" height="34">
+        <span>語るノート（KataruNote）</span>
+      </a>
+      <nav aria-label="主要ナビゲーション">
+        <a href="./">製品概要</a>
+        <a href="./privacy.html">プライバシーポリシー</a>
+        <a href="./support.html" class="active">サポート・使い方</a>
+      </nav>
+    </header>
+
+    <header class="page-head">
+      <h1>サポート・使い方ガイド</h1>
+      <p class="meta">
+        語るノート（KataruNote v1.0.0）の機能別ガイド、iPad キーボードショートカット、トラブルシューティング、お問い合わせ窓口をご案内します。
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>5つのワークスペースの基本操作</h2>
+      <div class="grid">
+        <div class="tile">
+          <strong>1. 書斎（スマート書棚＆原典）</strong>
+          <p>6分野・24概念を横断し、検索・階層タグ・今日の復習で素早く絞り込み。右上の「原典」から内蔵PDF教科書や外部PDFの取り込み・抜粋が行えます。</p>
+        </div>
+        <div class="tile">
+          <strong>2. 執筆工房（三眼診断＆問答）</strong>
+          <p>「書く・三眼診断・推敲差分」を切り替え、聞き手（小学生〜口述面接官）に合わせた平易化と用語の置き換え、T0〜T3ソクラテス対話を進めます。</p>
+        </div>
+        <div class="tile">
+          <strong>3. 図解盤（2D概念ネットワーク）</strong>
+          <p>概念カード同士を6種の関係線で接続し、力学・階層・放射レイアウトをワンタップ切替。手書き墨跡（PencilKit）や盲点ヒートマップも備えています。</p>
+        </div>
+        <div class="tile">
+          <strong>4. 白紙講義（60秒口述スタジオ）</strong>
+          <p>画面下部または中央の朱印ボタンから起動。4拍リズムに沿って原稿を見ずに60秒で声に出して語り、話速や詰まり箇所を可視化します。</p>
+        </div>
+        <div class="tile">
+          <strong>5. 復習分析（FSRS-5 アリーナ）</strong>
+          <p>本日の時間枠（15〜40分）に最適化した優先キューから「白紙ゼロ再現」「欠損図解の補完」「境界・反例テスト」を実施し、記憶安定度を更新します。</p>
+        </div>
+        <div class="tile">
+          <strong>iPad 3ペイン統合盤</strong>
+          <p>左に文献・タグ、中央に2D図解盤、右に執筆＆三眼診断インスペクタを同時表示。文献ハイライトのタップで図解盤の該当ノードへ即座に移動します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>iPad ハードウェアキーボードショートカット</h2>
+      <table>
+        <thead>
+          <tr><th>キー操作</th><th>動作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>⌘</kbd> + <kbd>1</kbd> 〜 <kbd>5</kbd></td><td>主要ワークスペース（書斎／執筆工房／図解盤／復習分析／統合盤）を即座に切替</td></tr>
+          <tr><td><kbd>⌘</kbd> + <kbd>L</kbd></td><td>60秒・白紙口述スタジオを開く</td></tr>
+          <tr><td><kbd>⌘</kbd> + <kbd>Z</kbd> / <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></td><td>図解盤ノードや手書き墨跡の編集を取り消す・やり直す（文字入力欄非フォーカス時）</td></tr>
+          <tr><td><kbd>⌘</kbd> + <kbd>,</kbd></td><td>書斎の設定と和紙組版ギャラリーを開く</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>よくあるご質問（FAQ）</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Q1. マイクや音声認識を許可しない環境・電車内でも使えますか？</div>
+        <p class="faq-a">
+          はい。マイクや音声認識（オンデバイス優先）を許可しない場合や周囲が静かな環境でも、60秒口述スタジオは自動的に<strong>手入力・無音ペース練習モード</strong>へ切り替わり、同じ60秒タイマーとL0〜L3評価フローを利用できます。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q2. 機種変更やバックアップの方法を教えてください。</div>
+        <p class="faq-a">
+          アプリ内の「設定」＞「完全バックアップと復元（JSON）」から全概念・図解・復習履歴を 1 つの JSON ファイルとして書き出せます。ファイルには FNV-64 整合性チェックサムが付与されており、新しい端末で「検証して復元」を選ぶと改ざんや破損がないか確認した上で復元します。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q3. ノートや診断結果を外部アプリへ書き出せますか？</div>
+        <p class="faq-a">
+          執筆工房の右上共有アイコンから、YAMLフロントマター付き <strong>Markdown</strong>、和紙/墨黒対応 <strong>HTML</strong>、三眼診断チェックシート付き <strong>A4 PDF</strong>、ルビ付き <strong>Anki TSV</strong>、構造化 <strong>JSON</strong> の5形式で書き出せます。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4. ホーム画面ウィジェットや Siri ショートカットは使えますか？</div>
+        <p class="faq-a">
+          Small / Medium / Large サイズの「語るノート・今日の問い」ウィジェットに対応しています。タップすると <code>katarunote://recall</code> や <code>katarunote://review</code> 経由で直接口述スタジオや復習画面へ移動します。ショートカット App から「白紙ファインマン講義を開く」「今日の語る復習を確認」も登録できます。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q5. 初回ガイド（オンボーディング）をもう一度見たり、初期状態に戻すことはできますか？</div>
+        <p class="faq-a">
+          「設定」画面下部のサポート・法務セクションから、いつでも「初回学習ガイドを再表示」できます。個人の学習データを消して収録24概念の初期状態に戻したい場合は、同セクションの「初期学習データへリセット」を実行してください。
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>お問い合わせ・不具合報告</h2>
+      <p style="font-size:14.5px;margin-bottom:10px;">
+        ご質問・ご要望・不具合のご報告は、以下のメールアドレスまでお送りください。アプリ内の<strong>「設定」＞「サポート・使い方ガイド」</strong>にある「非PII診断メタ情報をコピー」をご利用いただくと、個人名やノート本文を一切含まない安全な環境情報（アプリバージョン・iOSバージョン・機種識別子・分野/概念件数）のみを手軽に添えていただけます。
+      </p>
+      <p style="font-size:14.5px;margin:0;">
+        <strong>サポート窓口：</strong><a href="mailto:support@katarunote.jp">support@katarunote.jp</a><br>
+        <strong>プライバシーポリシー：</strong><a href="./privacy.html">https://demo2b.com/KataruNote/privacy.html</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>English Support &amp; Review Guide Summary</h2>
+      <p style="font-size:14px;color:var(--ink-muted);margin:0;">
+        KataruNote is a 100% offline, Paid Upfront (&yen;1,500) Japanese study workstation for iPhone and iPad (iOS/iPadOS 17.0+). No account or sign-in is required; 6 academic disciplines and 24 rich seed concepts load immediately on launch. For microphone/speech testing without audio input, the 60-second Oral Studio automatically transitions to a silent text/pacing practice mode. Non-PII diagnostic metadata (version, OS, device identifier, deck/concept counts only) can be copied from Settings &rarr; サポート・使い方ガイド. Contact: <a href="mailto:support@katarunote.jp">support@katarunote.jp</a>.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 KataruNote（語るノート） &middot; <a href="./">製品概要</a> &middot; <a href="./privacy.html">プライバシーポリシー</a>
+    </footer>
+  </div>
+</body>
+</html>
